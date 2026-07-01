@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HACKED BY Cyber_Comunity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ============ LOADING SCREEN ============ */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+        #loading-screen.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loading-title {
+            color: #8b0000;
+            font-size: 32px;
+            letter-spacing: 10px;
+            text-shadow: 0 0 30px #8b0000, 0 0 60px #ff0040;
+            animation: glitch-load 1.2s infinite;
+            margin-bottom: 30px;
+        }
+        @keyframes glitch-load {
+            0%, 100% { transform: translate(0); opacity: 1; }
+            20% { transform: translate(-4px, 4px); opacity: 0.8; }
+            40% { transform: translate(4px, -4px); opacity: 0.6; }
+            60% { transform: translate(-2px, 2px); opacity: 0.9; }
+            80% { transform: translate(2px, -2px); opacity: 0.7; }
+        }
+        .progress-container {
+            width: 60%;
+            max-width: 500px;
+            height: 20px;
+            background: #1a0a0a;
+            border: 2px solid #8b0000;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(139, 0, 0, 0.3);
+            position: relative;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #8b0000, #ff0040, #8b0000);
+            background-size: 200% 100%;
+            animation: progress-glow 1.5s infinite alternate;
+            transition: width 0.3s ease;
+            border-radius: 30px;
+        }
+        @keyframes progress-glow {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+        .loading-text {
+            color: #666;
+            font-size: 16px;
+            margin-top: 20px;
+            letter-spacing: 4px;
+            animation: blink-text 1.2s step-end infinite;
+        }
+        @keyframes blink-text {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+        .loading-percent {
+            color: #8b0000;
+            font-size: 28px;
+            font-weight: bold;
+            text-shadow: 0 0 20px #8b0000;
+            margin-top: 10px;
+        }
+        .loading-matrix {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        /* ============ KONTEN DEFACE (sama seperti sebelumnya) ============ */
+        #main-content {
+            position: relative;
+            z-index: 2;
+            display: none; /* akan ditampilkan setelah loading */
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 45px 55px;
+            border: 2px solid #8b0000;
+            border-radius: 16px;
+            box-shadow: 0 0 80px rgba(139, 0, 0, 0.6), inset 0 0 60px rgba(139, 0, 0, 0.2);
+            max-width: 820px;
+            backdrop-filter: blur(4px);
+            animation: border-pulse 3s infinite alternate;
+        }
+        @keyframes border-pulse {
+            0% { border-color: #8b0000; box-shadow: 0 0 60px rgba(139,0,0,0.3); }
+            100% { border-color: #ff0040; box-shadow: 0 0 120px rgba(255,0,64,0.6); }
+        }
+
+        /* CANVAS MATRIX (background) */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.25;
+        }
+        .blood-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(80, 0, 0, 0.3), rgba(0, 0, 0, 0.9));
+            z-index: 1;
+            pointer-events: none;
+        }
+        .blood-splatter {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0 L100 0 L100 100 L0 100 Z" fill="rgba(100,0,0,0.05)"/><circle cx="20" cy="80" r="15" fill="rgba(120,0,0,0.15)"/><circle cx="75" cy="20" r="25" fill="rgba(130,0,0,0.12)"/><circle cx="50" cy="50" r="35" fill="rgba(110,0,0,0.08)"/></svg>');
+            background-size: cover;
+            z-index: 1;
+            pointer-events: none;
+            animation: drip 8s infinite;
+        }
+        @keyframes drip {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.3; }
+        }
+
+        .skeleton {
+            font-size: 70px;
+            display: block;
+            margin-bottom: 5px;
+            animation: skeleton-dance 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px #ff0040);
+        }
+        @keyframes skeleton-dance {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(5deg) scale(1.1); }
+            50% { transform: rotate(-5deg) scale(0.9); }
+            75% { transform: rotate(3deg) scale(1.05); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+        .glitch-main {
+            font-size: 78px;
+            font-weight: bold;
+            color: #ff0040;
+            text-shadow: 0 0 30px #ff0040, 0 0 60px #8b0000, 0 0 100px #ff0040;
+            animation: glitch-heavy 1.8s infinite;
+            letter-spacing: 10px;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+        @keyframes glitch-heavy {
+            0% { transform: translate(0); text-shadow: 0 0 30px #ff0040; }
+            15% { transform: translate(-8px, 6px); text-shadow: -4px 4px #00ff41, 4px -4px #8b0000; }
+            30% { transform: translate(8px, -6px); text-shadow: 4px -4px #00ff41, -4px 4px #8b0000; }
+            45% { transform: translate(-5px, 3px); text-shadow: 5px 0 #8b0000, -5px 0 #00ff41; }
+            60% { transform: translate(5px, -3px); text-shadow: -5px 5px #8b0000, 5px -5px #00ff41; }
+            80% { transform: translate(-2px, 2px); text-shadow: 2px 2px #ff0040, -2px -2px #00ff41; }
+            100% { transform: translate(0); text-shadow: 0 0 30px #ff0040; }
+        }
+        .sub-glitch {
+            font-size: 30px;
+            color: #aaa;
+            text-shadow: 0 0 20px #8b0000;
+            animation: flicker 2.5s infinite;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            10% { opacity: 0.2; }
+            20% { opacity: 1; }
+            30% { opacity: 0.5; }
+            40% { opacity: 1; }
+            70% { opacity: 0.8; }
+            90% { opacity: 0.3; }
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        .stats .card {
+            background: #0a0a0a;
+            padding: 12px 25px;
+            border-radius: 10px;
+            border: 1px solid #8b0000;
+            color: #ccc;
+            font-size: 16px;
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.2);
+            min-width: 120px;
+        }
+        .stats .card .num {
+            color: #ff0040;
+            font-weight: bold;
+            font-size: 26px;
+            display: block;
+            text-shadow: 0 0 20px #ff0040;
+        }
+        .stats .card .label {
+            font-size: 13px;
+            color: #666;
+            letter-spacing: 1px;
+        }
+        .message {
+            color: #bbb;
+            font-size: 19px;
+            line-height: 1.9;
+            margin: 20px 0;
+            border-top: 1px solid #3a1a1a;
+            padding-top: 22px;
+            border-bottom: 1px solid #3a1a1a;
+            padding-bottom: 22px;
+        }
+        .message strong {
+            color: #ff0040;
+            text-shadow: 0 0 20px #ff0040;
+        }
+        .message .blood-text {
+            color: #8b0000;
+            font-weight: bold;
+            animation: blood-pulse 1.5s infinite alternate;
+        }
+        @keyframes blood-pulse {
+            0% { opacity: 0.6; text-shadow: 0 0 10px #8b0000; }
+            100% { opacity: 1; text-shadow: 0 0 30px #ff0040; }
+        }
+        .skull-rot {
+            display: inline-block;
+            animation: skull-spin 6s linear infinite;
+            font-size: 30px;
+            margin: 0 10px;
+        }
+        @keyframes skull-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .footer-text {
+            margin-top: 20px;
+            color: #3a1a1a;
+            font-size: 13px;
+            border-top: 1px solid #1a0a0a;
+            padding-top: 15px;
+            letter-spacing: 3px;
+        }
+        .footer-text .highlight {
+            color: #8b0000;
+        }
+        .meta-info {
+            color: #555;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        .meta-info span {
+            color: #8b0000;
+        }
+        @media (max-width: 600px) {
+            #main-content {
+                padding: 25px 20px;
+                max-width: 95%;
+            }
+            .glitch-main {
+                font-size: 40px;
+                letter-spacing: 4px;
+            }
+            .stats {
+                gap: 15px;
+            }
+            .stats .card {
+                padding: 8px 15px;
+                min-width: 80px;
+            }
+            .message {
+                font-size: 16px;
+            }
+            .skeleton {
+                font-size: 50px;
+            }
+            .loading-title {
+                font-size: 24px;
+                letter-spacing: 5px;
+            }
+            .progress-container {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="loading-screen">
+        <div class="loading-title">⚡CYBER ATTACK ⚡</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="loading-percent" id="loadingPercent">0%</div>
+        <div class="loading-text">[ LOADING PAYLOADS... ]</div>
+        <canvas id="loadingMatrix" class="loading-matrix"></canvas>
+    </div>
+
+    <!-- ===== BACKGROUND MATRIX ===== -->
+    <canvas id="matrix-canvas"></canvas>
+    <div class="blood-overlay"></div>
+    <div class="blood-splatter"></div>
+
+    <!-- ===== KONTEN DEFACE ===== -->
+    <div id="main-content">
+        <span class="skeleton">💀</span>
+        <div class="glitch-main">HACKED</div>
+        <div class="sub-glitch">by Cyber_Comunity</div>
+        <div style="font-size:18px; color:#8b0000; margin-bottom:8px; letter-spacing:6px;">
+            <span style="border:1px solid #8b0000; padding:4px 20px; border-radius:30px;"># SYSTEM BREACH #</span>
+        </div>
+        <div class="stats">
+            <div class="card">
+                <span class="num" id="victimCount">1,337</span>
+                <span class="label">👤 Korban</span>
+            </div>
+            <div class="card">
+                <span class="num">☠️ DOWN</span>
+                <span class="label">🌐 Server</span>
+            </div>
+            <div class="card">
+                <span class="num">🔓</span>
+                <span class="label">🔑 Root Access</span>
+            </div>
+            <div class="card">
+                <span class="num" id="hackedCount">0</span>
+                <span class="label">⚡ Data Curi</span>
+            </div>
+        </div>
+        <div class="message">
+            <strong>⚠️ KAMU TELAH DIBOBOL.</strong><br>
+            Semua data sensitif telah <span class="blood-text">dienkripsi</span> dan <span class="blood-text">disandera</span>.<br>
+            Jangan coba-coba pulihkan sendiri — <span class="blood-text">kami yang kendalikan.</span><br>
+            <span style="color:#8b0000; font-size:14px;">~ Darah digital mengalir di server ini ~</span>
+            <span class="skull-rot">💀</span>
+        </div>
+        <div class="meta-info">
+            🕒 <span id="timestamp"></span> &nbsp;|&nbsp; 📡 IP: <span>192.168.1.67</span> (TOR routed)
+        </div>
+        <div class="footer-text">
+            [ <span class="highlight">MATRIX BLOOD MODE</span> ] — 0x7F3A — <span class="highlight">encrypted channel</span>
+        </div>
+    </div>
+
+    <script>
+        // ============ LOADING PROGRESS ============
+        const loadingScreen = document.getElementById('loading-screen');
+        const progressBar = document.getElementById('progressBar');
+        const percentText = document.getElementById('loadingPercent');
+        let progress = 0;
+        const duration = 4000; // 4 detik
+        const interval = 50; // update tiap 50ms
+        const step = (interval / duration) * 100;
+
+        function updateLoading() {
+            progress += step;
+            if (progress >= 100) {
+                progress = 100;
+                progressBar.style.width = '100%';
+                percentText.textContent = '100%';
+                // Sembunyikan loading setelah sedikit jeda
+                setTimeout(() => {
+                    loadingScreen.classList.add('hide');
+                    document.getElementById('main-content').style.display = 'block';
+                    // Mulai semua animasi & counter setelah konten tampil
+                    startMainContent();
+                }, 300);
+                return;
+            }
+            progressBar.style.width = progress + '%';
+            percentText.textContent = Math.floor(progress) + '%';
+            setTimeout(updateLoading, interval);
+        }
+
+        // ============ LOADING MATRIX CANVAS (mini) ============
+        const loadCanvas = document.getElementById('loadingMatrix');
+        const lctx = loadCanvas.getContext('2d');
+        loadCanvas.width = window.innerWidth;
+        loadCanvas.height = window.innerHeight;
+
+        const loadChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890@#$%^&*()_+{}|:"<>?~`';
+        const loadCols = Math.floor(loadCanvas.width / 16);
+        const loadDrops = [];
+        for (let i = 0; i < loadCols; i++) {
+            loadDrops[i] = Math.random() * -100;
+        }
+
+        function drawLoadingMatrix() {
+            lctx.fillStyle = 'rgba(10, 10, 10, 0.05)';
+            lctx.fillRect(0, 0, loadCanvas.width, loadCanvas.height);
+            lctx.fillStyle = '#8b0000';
+            lctx.font = '14px monospace';
+            for (let i = 0; i < loadDrops.length; i++) {
+                const char = loadChars[Math.floor(Math.random() * loadChars.length)];
+                lctx.fillText(char, i * 16, loadDrops[i] * 16);
+                if (loadDrops[i] * 16 > loadCanvas.height && Math.random() > 0.975) {
+                    loadDrops[i] = 0;
+                }
+                loadDrops[i]++;
+            }
+            requestAnimationFrame(drawLoadingMatrix);
+        }
+        drawLoadingMatrix();
+
+        // ============ MULAI LOADING ============
+        setTimeout(updateLoading, 500);
+
+        // ============ FUNGSI UTAMA (setelah loading) ============
+        function startMainContent() {
+            // MATRIX RAIN UTAMA
+            const canvas = document.getElementById('matrix-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890@#$%^&*()_+{}|:"<>?~`';
+            const columns = Math.floor(canvas.width / 18);
+            const drops = [];
+            for (let i = 0; i < columns; i++) {
+                drops[i] = Math.random() * -100;
+            }
+
+            function drawMatrix() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#8b0000';
+                ctx.font = '16px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const char = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(char, i * 18, drops[i] * 18);
+                    if (drops[i] * 18 > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+                requestAnimationFrame(drawMatrix);
+            }
+            drawMatrix();
+
+            // COUNTER KORBAN & DATA
+            let victim = 1337;
+            let hackedData = 0;
+            setInterval(() => {
+                victim += Math.floor(Math.random() * 7) + 2;
+                document.getElementById('victimCount').textContent = victim.toLocaleString();
+                hackedData += Math.floor(Math.random() * 15) + 5;
+                document.getElementById('hackedCount').textContent = hackedData.toLocaleString();
+            }, 2500);
+
+            // TIMESTAMP
+            function updateTime() {
+                const now = new Date();
+                document.getElementById('timestamp').textContent = now.toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
+            }
+            updateTime();
+            setInterval(updateTime, 1000);
+
+            // RESIZE CANVAS
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+
+            // GLITCH EFEK RANDOM
+            setInterval(() => {
+                const el = document.querySelector('.glitch-main');
+                if (Math.random() > 0.7) {
+                    el.style.animation = 'none';
+                    setTimeout(() => {
+                        el.style.animation = 'glitch-heavy 1.8s infinite';
+                    }, 60);
+                }
+            }, 1500);
+
+            // FLICKER DARAH
+            setInterval(() => {
+                const overlay = document.querySelector('.blood-overlay');
+                if (Math.random() > 0.85) {
+                    overlay.style.opacity = '0.6';
+                    setTimeout(() => { overlay.style.opacity = '1'; }, 200);
+                }
+            }, 3000);
+
+            // SKELETON DANCE TRIGGER
+            setInterval(() => {
+                const skel = document.querySelector('.skeleton');
+                if (Math.random() > 0.8) {
+                    skel.style.animation = 'none';
+                    setTimeout(() => {
+                        skel.style.animation = 'skeleton-dance 2s ease-in-out infinite';
+                    }, 50);
+                }
+            }, 2000);
+        }
+
+        // ============ RESIZE LOADING CANVAS ============
+        window.addEventListener('resize', () => {
+            loadCanvas.width = window.innerWidth;
+            loadCanvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
